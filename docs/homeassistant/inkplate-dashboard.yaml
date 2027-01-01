@@ -1,5 +1,5 @@
 # Home Assistant MQTT Sensor Configuration for Inkplate Dashboard
-# 
+#
 # Installation:
 # 1. Copy this file to your Home Assistant config directory
 # 2. Add this to your configuration.yaml:
@@ -22,7 +22,7 @@ mqtt:
       state_class: "measurement"
       value_template: "{{ value_json.temperature }}"
       icon: "mdi:thermometer"
-      
+
     # Inkplate Battery Voltage Sensor
     - name: "Inkplate Battery Voltage"
       unique_id: "inkplate_dashboard_voltage"
@@ -32,7 +32,7 @@ mqtt:
       state_class: "measurement"
       value_template: "{{ value_json.voltage | round(2) }}"
       icon: "mdi:battery"
-      
+
     # Inkplate Battery Percentage (calculated from voltage)
     # Typical LiPo: 4.2V = 100%, 3.7V = ~50%, 3.0V = 0%
     # Adjust the formula based on your battery characteristics
@@ -55,7 +55,7 @@ mqtt:
 
 # Alternative: Group all sensors under a single device
 # Uncomment this section if you prefer device grouping
-# 
+#
 # mqtt:
 #   sensor:
 #     - name: "Inkplate Temperature"
@@ -71,7 +71,7 @@ mqtt:
 #         manufacturer: "Soldered Electronics"
 #         model: "Inkplate 10"
 #         sw_version: "1.0"
-#       
+#
 #     - name: "Inkplate Battery Voltage"
 #       unique_id: "inkplate_dashboard_voltage"
 #       state_topic: "home/inkplate"
@@ -81,7 +81,7 @@ mqtt:
 #       value_template: "{{ value_json.voltage | round(2) }}"
 #       device:
 #         identifiers: ["inkplate_dashboard"]
-#       
+#
 #     - name: "Inkplate Battery Level"
 #       unique_id: "inkplate_dashboard_battery_level"
 #       state_topic: "home/inkplate"
